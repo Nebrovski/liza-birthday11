@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>С днём рождения, Лиза!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3em;
+      animation: glow 2s infinite alternate;
+    }
+    p {
+      font-size: 1.5em;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff6, 0 0 30px #f06; }
+      to   { text-shadow: 0 0 20px #ff0, 0 0 30px #f39, 0 0 40px #f06; }
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 15px 30px;
+      background: #ff4081;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2em;
+      cursor: pointer;
+      color: #fff;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #f50057;
+      transform: scale(1.1);
+    }
+    .heart {
+      position: absolute;
+      color: #ff4081;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh) scale(1); opacity: 1; }
+      to   { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 С днём рождения, Лиза! 🎉</h1>
+  <p>
+    Ты освещаешь всё вокруг своей улыбкой 🌟<br>
+    Пусть счастье, любовь и вдохновение всегда будут рядом 💖<br>
+    А каждый день приносит тебе новые чудеса ✨
+  </p>
+  <button class="btn" onclick="showSurprise()">💌 Нажми для сюрприза</button>
+
+  <script>
+    // Сюрприз при клике на кнопку
+    function showSurprise() {
+      alert("Лиза, ты самое яркое чудо этого дня! 🌸💖🎂");
+    }
+
+    // Создание плавающих сердечек
+    setInterval(() => {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.innerHTML = "💖";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+</body>
+</html>
